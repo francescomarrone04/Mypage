@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Francesco Marrone | Computer Engineering</title>
+<meta name="description" content="Computer Engineering student. Machine learning pipelines in Python, C on microcontrollers, websites for professionals.">
+<meta name="theme-color" content="#0F2C3F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<style>
+  /* ---------- design tokens (see DESIGN.md) ---------- */
+  :root {
+    --color-foam:   #EEF3F6;   /* page background */
+    --color-paper:  #FFFFFF;   /* content surface */
+    --color-deep:   #0F2C3F;   /* headings, primary text, chrome */
+    --color-tide:   #45606F;   /* secondary text */
+    --color-line:   #D5DFE5;   /* hairlines */
+    --color-flag-red:    #C8281F;  /* accent: links, selection */
+    --color-flag-yellow: #F2B705;  /* accent: decoration only, never text */
+
+    --font-display: "Bricolage Grotesque", "Arial Narrow", Arial, sans-serif;
+    --font-body: "Atkinson Hyperlegible", Verdana, Arial, sans-serif;
+
+    /* type scale, ratio 1.25 on a 17px body */
+    --text-sm: 0.875rem;   /* 14px */
+    --text-md: 1.0625rem;  /* 17px */
+    --text-lg: 1.3125rem;  /* 21px */
+    --text-xl: 1.625rem;   /* 26px */
+    --text-2xl: 2.0625rem; /* 33px */
+    --text-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+
+    /* 4/8 spacing */
+    --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+    --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px; --space-24: 96px;
+
+    --rail-w: 216px;
+    --measure: 64ch;
+
+    /* motion */
+    --motion-150: 150ms;
+    --motion-300: 300ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; padding: 0; }
+  body {
+    background: var(--color-foam);
+    color: var(--color-deep);
+    font: 400 var(--text-md)/1.6 var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--color-deep); color: var(--color-paper); }
+  :focus-visible { outline: 3px solid var(--color-flag-red); outline-offset: 3px; border-radius: 2px; }
+
+  a {
+    color: var(--color-deep);
+    text-decoration: underline;
+    text-decoration-color: var(--color-flag-red);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  a:hover { color: var(--color-flag-red); }
+
+  .skip {
+    position: absolute; left: var(--space-4); top: var(--space-4); z-index: 10;
+    background: var(--color-deep); color: var(--color-paper); padding: var(--space-3) var(--space-4);
+    transform: translateY(-200%);
+  }
+  .skip:focus { transform: none; }
+
+  /* ---------- shell ---------- */
+  .shell {
+    max-width: 1160px;
+    margin: var(--space-12) auto;
+    display: grid;
+    grid-template-columns: var(--rail-w) 1fr;
+    align-items: start;
+  }
+
+  /* ---------- rail ---------- */
+  .rail {
+    position: sticky; top: var(--space-12);
+    background: var(--color-paper);
+    border-right: 1px solid var(--color-line);
+  }
+  .avatar {
+    display: grid; place-items: center;
+    aspect-ratio: 1; width: 100%;
+    background: var(--color-deep); color: var(--color-paper);
+    font: 700 var(--text-2xl)/1 var(--font-display);
+    font-variation-settings: "wdth" 80;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    position: relative;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* lifeguard flag: red over yellow, along the avatar's bottom edge */
+  .avatar::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px;
+    background: linear-gradient(var(--color-flag-red) 50%, var(--color-flag-yellow) 50%);
+  }
+  .avatar:hover { color: var(--color-paper); }
+
+  .tabs { list-style: none; padding: var(--space-2) 0; }
+  .tab {
+    width: 100%; min-height: 48px;
+    display: flex; align-items: center; gap: var(--space-3);
+    padding: var(--space-3) var(--space-6);
+    background: none; border: 0; cursor: pointer; text-align: left;
+    color: var(--color-tide);
+    font: 400 var(--text-md)/1.2 var(--font-body);
+    position: relative;
+  }
+  .tab svg { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .tab:hover { color: var(--color-deep); }
+  .tab::before {
+    content: ""; position: absolute; left: 0; top: var(--space-2); bottom: var(--space-2); width: 4px;
+    background: var(--color-flag-red);
+    transform: scaleY(0);
+    transition: transform var(--motion-150) var(--ease-out);
+  }
+  .tab[aria-selected="true"] { color: var(--color-deep); font-weight: 700; }
+  .tab[aria-selected="true"]::before { transform: scaleY(1); }
+
+  /* ---------- content ---------- */
+  main {
+    background: var(--color-paper);
+    padding: var(--space-16) var(--space-16) var(--space-12);
+    min-height: calc(100vh - 2 * var(--space-12));
+  }
+  [role="tabpanel"][hidden] { display: none; }
+  [role="tabpanel"]:focus { outline: none; }
+  [role="tabpanel"]:focus-visible { outline: 2px solid var(--color-line); outline-offset: 8px; }
+  [role="tabpanel"] { animation: panel-in var(--motion-150) var(--ease-out) both; }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .hero { margin-bottom: var(--space-24); }
+  .hero-name {
+    font: 400 var(--text-lg)/1.3 var(--font-body);
+    color: var(--color-tide);
+    margin-bottom: var(--space-4);
+  }
+  .hero-name strong { color: var(--color-deep); font-weight: 700; }
+  .motto {
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    font-weight: 700;
+    font-variation-settings: "wdth" 82, "opsz" 96;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    color: var(--color-deep);
+    text-wrap: balance;
+    max-width: 13ch;
+  }
+  /* the one orchestrated load moment */
+  .is-first .hero-name { animation: rise var(--motion-300) var(--ease-out) both; }
+  .is-first .motto { animation: rise var(--motion-300) var(--ease-out) 100ms both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  h2 {
+    font: 700 var(--text-xl)/1.2 var(--font-display);
+    font-variation-settings: "wdth" 90;
+    letter-spacing: -0.01em;
+    margin-bottom: var(--space-6);
+  }
+  .panel-title { font-size: var(--text-2xl); margin-bottom: var(--space-12); }
+  .block { margin-bottom: var(--space-16); max-width: var(--measure); }
+  .block:last-child { margin-bottom: 0; }
+  .prose p + p { margin-top: var(--space-4); }
+  .muted { color: var(--color-tide); }
+
+  .facts { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-2) var(--space-8); }
+  .facts dt { color: var(--color-tide); }
+  .facts dd ul { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
+
+  .plain-list { list-style: none; columns: 2; column-gap: var(--space-8); }
+  .plain-list li { padding: var(--space-1) 0; break-inside: avoid; }
+
+  /* entries */
+  .entries { list-style: none; max-width: 760px; }
+  .entry {
+    display: grid; grid-template-columns: 112px 1fr; gap: var(--space-6);
+    padding: var(--space-8) 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .entry:first-child { border-top: 0; padding-top: 0; }
+  .when { color: var(--color-tide); font-size: var(--text-sm); padding-top: 6px; font-variant-numeric: tabular-nums; }
+  .entry h3 { font: 700 var(--text-lg)/1.3 var(--font-display); font-variation-settings: "wdth" 90; }
+  .where { color: var(--color-tide); margin: var(--space-1) 0 var(--space-3); }
+  .entry ul.points { padding-left: 1.1em; list-style: disc; }
+  .entry ul.points li { margin: var(--space-1) 0; }
+  .entry ul.points li::marker { color: var(--color-flag-red); }
+  .stack { margin-top: var(--space-3); font-size: var(--text-sm); color: var(--color-tide); }
+  .stack b { color: var(--color-deep); font-weight: 700; }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-8) var(--space-12); max-width: 760px; }
+  .skills h3 { font: 700 var(--text-md)/1.3 var(--font-display); margin-bottom: var(--space-2); }
+  .skills ul { list-style: none; color: var(--color-tide); }
+  .skills li { padding: 2px 0; }
+
+  /* hobbies */
+  .hobbies { list-style: none; }
+  .hobby {
+    display: grid; grid-template-columns: 40px 1fr; gap: var(--space-4);
+    padding: var(--space-6) 0; border-top: 1px solid var(--color-line);
+  }
+  .hobby:first-child { border-top: 0; padding-top: 0; }
+  .hobby svg { width: 40px; height: 40px; stroke: var(--color-deep); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .hobby h3 { font: 700 var(--text-lg)/1.2 var(--font-display); font-variation-settings: "wdth" 90; margin-bottom: var(--space-1); }
+
+  /* contact */
+  .mail {
+    display: inline-block; margin-top: var(--space-4);
+    font: 700 clamp(1.375rem, 1rem + 2vw, 2.25rem)/1.2 var(--font-display);
+    font-variation-settings: "wdth" 85;
+    overflow-wrap: anywhere;
+  }
+
+  footer { margin-top: var(--space-24); font-size: var(--text-sm); color: var(--color-tide); }
+
+  /* ---------- tablet & phone: rail becomes a top bar ---------- */
+  @media (max-width: 960px) {
+    .shell { margin: 0; grid-template-columns: 1fr; }
+    .rail { position: sticky; top: 0; z-index: 5; display: flex; border-right: 0; border-bottom: 1px solid var(--color-line); }
+    .avatar { width: 64px; aspect-ratio: auto; flex: none; font-size: var(--text-lg); }
+    .avatar::after { height: 6px; }
+    .tabs { display: flex; flex: 1; padding: 0; overflow-x: auto; scrollbar-width: none; }
+    .tabs li { flex: 1 0 auto; }
+    .tab { flex-direction: column; justify-content: center; gap: var(--space-1); min-height: 64px; padding: var(--space-2) var(--space-3); font-size: var(--text-sm); text-align: center; }
+    .tab::before { left: var(--space-2); right: var(--space-2); top: auto; bottom: 0; width: auto; height: 3px; transform: scaleX(0); }
+    .tab[aria-selected="true"]::before { transform: scaleX(1); }
+    main { padding: var(--space-12) var(--space-6); min-height: 100vh; }
+    .hero { margin-bottom: var(--space-16); }
+  }
+  @media (max-width: 600px) {
+    .tab span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .tab { min-width: 48px; }
+    .entry { grid-template-columns: 1fr; gap: var(--space-1); }
+    .plain-list { columns: 1; }
+    .facts { grid-template-columns: 1fr; gap: 0; }
+    .facts dd { margin-bottom: var(--space-3); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<div class="shell">
+  <nav class="rail" aria-label="Sections">
+    <a class="avatar" href="#about" id="avatar" aria-label="Back to About"></a>
+    <ul class="tabs" role="tablist" aria-orientation="vertical">
+      <li role="presentation"><button class="tab" role="tab" id="tab-about" data-tab="about" aria-controls="panel-about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>About</span></button></li>
+      <li role="presentation"><button class="tab" role="tab" id="tab-projects" data-tab="projects" aria-controls="panel-projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg><span>Projects</span></button></li>
+      <li role="presentation"><button class="tab" role="tab" id="tab-experience" data-tab="experience" aria-controls="panel-experience"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg><span>Experience</span></button></li>
+      <li role="presentation"><button class="tab" role="tab" id="tab-skills" data-tab="skills" aria-controls="panel-skills"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span>Skills</span></button></li>
+      <li role="presentation"><button class="tab" role="tab" id="tab-contact" data-tab="contact" aria-controls="panel-contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Contact</span></button></li>
+    </ul>
+  </nav>
+
+  <main id="content" tabindex="-1">
+    <noscript><p>This site needs JavaScript to show its sections.</p></noscript>
+  </main>
+</div>
+
+<script>
+/* =========================================================
+   EDIT HERE. Everything on the page comes from this object.
+   ========================================================= */
+const SITE = {
+  name: "Francesco Marrone",
+  initials: "FM",
+  photo: "",                       // e.g. "img/me.jpg" (leave empty to show initials)
+  role: "Computer Engineering student",
+  motto: "I try to be creative and curious. Engineering is just the excuse.",
+  email: "francescomarrone557@gmail.com",
+  location: "Bologna, Italy",
+  links: [
+    { label: "GitHub",   url: "https://github.com/frawss" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/francesco-marrone-9297bb2b0/" }
+  ],
+  about: [
+    "I'm 22 and about to graduate in Computer Engineering. My thesis is a Python pipeline that trains and picks machine learning models while keeping an eye on the bill: how much accuracy you get for the cost you spend.",
+    "In my free time I write code for Arduino and such, I'm building a small file database and server in C, and as a freelancer I've made websites for professionals and helped some of them fit AI tools for their workflows.",
+    "I spent four years as a lifeguard. That's where I learned to work in a team, and to keep watching carefully even when nothing happens. Turns out coding feels similar."
+  ],
+  interests: ["Machine learning pipelines", "Model selection and cost", "Embedded C", "Microcontrollers", "Web development", "AI in everyday workflows"],
+
+  projects: [
+    {
+      title: "ML pipelines with computational cost in mind",
+      where: "Bachelor's thesis, supervised by Prof. Andrea Borghesi",
+      when: "2026",
+      points: [
+        "Automated Python pipeline that trains and selects ML models, looking for the best trade-off between quality and computational cost.",
+        "Experiments in Jupyter with scikit-learn on three datasets (breast cancer, digits, adult), repeated across several random seeds to check how stable the results are."
+      ],
+      tags: ["Python", "scikit-learn", "Jupyter"],
+      link: null                    // e.g. { label: "Repository", url: "https://github.com/..." }
+    },
+    {
+      title: "File database and server in C",
+      where: "Personal project, in progress",
+      when: "2026",
+      points: [
+        "Custom storage engine in C for storing files, written from scratch without SQL or SQLite.",
+        "Server that connects two computers, with a Python client and a Qt interface (PySide6) shipped through an installer."
+      ],
+      tags: ["C", "Networking", "Python", "PySide6"],
+      link: null
+    },
+    {
+      title: "Arduino and ESP32 projects",
+      where: "Personal projects",
+      when: "",
+      points: [ "Small embedded projects programmed in C on Arduino and ESP32 boards." ],
+      tags: ["C", "Arduino", "ESP32"],
+      link: null
+    }
+  ],
+
+  experience: [
+    {
+      title: "Freelance web developer",
+      where: "Self-employed",
+      when: "Until today",
+      points: [
+        "Websites for professionals.",
+        "Integration of AI tools into the daily workflow of professional offices."
+      ],
+      tags: ["HTML", "CSS", "JavaScript", "AI tools"]
+    },
+    {
+      title: "Lifeguard",
+      where: "Your employer or beach",
+      when: "4 years",
+      points: [ "Swimmer safety as part of a lifeguard team." ],
+      tags: []
+    }
+  ],
+
+  skills: [
+    { group: "Machine learning", items: ["Python", "scikit-learn", "Jupyter", "Model selection", "Multi-seed experiments"] },
+    { group: "Embedded and systems", items: ["C", "Arduino", "ESP32"] },
+    { group: "Web and tools", items: ["HTML, CSS, JavaScript", "AI tools for professionals", "PySide6 (Qt)", "Go (studying)"] },
+    { group: "Languages", items: ["Italian (native)", "English (your level)"] }
+  ],
+
+  /* My hobbies: shown under "About me". Change the text to match what you really do */
+  hobbies: [
+    { name: "Sport", icon: "sport",
+      text: "Sport is how I switch off. After a day of lectures or a long debugging session, moving is the quickest way I know to clear my head, and four years as a lifeguard made staying in shape part of the job. I enjoy playing as much as watching, especially with friends." },
+    { name: "Cinema", icon: "cinema",
+      text: "I like films that keep me thinking on the way home, and I'm usually the one who wants to talk about the ending. I watch a bit of everything, from new releases to older films someone insisted I had to see." },
+    { name: "Music", icon: "music",
+      text: "Music is on almost all the time: while I study, while I code, in the car. The playlist changes with what I'm doing, something calm while I write the thesis and something louder when the code finally works." }
+  ]
+};
+
+/* ---------- rendering, no need to touch below ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const linkTag = l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}<span class="sr"> (opens in a new tab)</span></a>`;
+
+const ICONS = {
+  sport:  '<circle cx="20" cy="20" r="15"/><path d="M20 5c-4 4-6 9-6 15s2 11 6 15M20 5c4 4 6 9 6 15s-2 11-6 15M5 20h30"/>',
+  cinema: '<rect x="6" y="9" width="28" height="22" rx="2"/><path d="M6 15h28M6 25h28M12 9v6M20 9v6M28 9v6M12 25v6M20 25v6M28 25v6"/>',
+  music:  '<path d="M15 29V9l18-4v20"/><circle cx="11" cy="29" r="4"/><circle cx="29" cy="25" r="4"/>'
+};
+
+const entry = e => `
+  <li class="entry">
+    <p class="when">${esc(e.when || "")}</p>
+    <div>
+      <h3>${esc(e.title)}</h3>
+      <p class="where">${esc(e.where)}</p>
+      <ul class="points">${e.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+      ${e.tags && e.tags.length ? `<p class="stack"><b>Built with</b> ${e.tags.map(esc).join(", ")}</p>` : ""}
+      ${e.link ? `<p class="stack">${linkTag(e.link)}</p>` : ""}
+    </div>
+  </li>`;
+
+const panel = (id, inner) => `<section id="panel-${id}" data-panel="${id}" role="tabpanel" aria-labelledby="tab-${id}" tabindex="0" hidden>${inner}</section>`;
+
+document.getElementById("content").innerHTML =
+  panel("about", `
+    <header class="hero">
+      <p class="hero-name"><strong>${esc(SITE.name)}</strong>, ${esc(SITE.role.toLowerCase())}</p>
+      <h1 class="motto">${esc(SITE.motto)}</h1>
+    </header>
+    <div class="block">
+      <h2>About me</h2>
+      <div class="prose">${SITE.about.map(p => `<p>${esc(p)}</p>`).join("")}</div>
+    </div>
+    <div class="block">
+      <h2>My hobbies</h2>
+      <ul class="hobbies">
+        ${SITE.hobbies.map(h => `
+          <li class="hobby">
+            <svg viewBox="0 0 40 40" aria-hidden="true">${ICONS[h.icon] || ""}</svg>
+            <div>
+              <h3>${esc(h.name)}</h3>
+              <p>${esc(h.text)}</p>
+            </div>
+          </li>`).join("")}
+      </ul>
+    </div>
+    <div class="block">
+      <h2>Where to find me</h2>
+      <dl class="facts">
+        <dt>Based in</dt><dd>${esc(SITE.location)}</dd>
+        <dt>Email</dt><dd><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></dd>
+        <dt>Online</dt><dd><ul>${SITE.links.map(l => `<li>${linkTag(l)}</li>`).join("")}</ul></dd>
+      </dl>
+    </div>
+    <div class="block">
+      <h2>What I'm into</h2>
+      <ul class="plain-list">${SITE.interests.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+    </div>`) +
+  panel("projects", `
+    <h2 class="panel-title">Projects</h2>
+    <ul class="entries">${SITE.projects.map(entry).join("")}</ul>`) +
+  panel("experience", `
+    <h2 class="panel-title">Experience</h2>
+    <ul class="entries">${SITE.experience.map(entry).join("")}</ul>`) +
+  panel("skills", `
+    <h2 class="panel-title">Skills</h2>
+    <div class="skills">
+      ${SITE.skills.map(s => `<div><h3>${esc(s.group)}</h3><ul>${s.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}
+    </div>`) +
+  panel("contact", `
+    <h2 class="panel-title">Contact</h2>
+    <p class="muted">Write me about an internship, a project or a collaboration.</p>
+    <a class="mail" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`) +
+  `<footer>© ${new Date().getFullYear()} ${esc(SITE.name)}. Hosted on GitHub Pages.</footer>`;
+
+/* visually hidden helper for screen-reader-only text */
+document.head.insertAdjacentHTML("beforeend", "<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>");
+
+document.title = `${SITE.name} | ${SITE.role}`;
+document.getElementById("avatar").innerHTML = SITE.photo
+  ? `<img src="${esc(SITE.photo)}" alt="">`
+  : `<span aria-hidden="true">${esc(SITE.initials)}</span>`;
+
+/* ---------- tabs: URL hash gives each section its own link ---------- */
+const tabs = [...document.querySelectorAll("[role=tab]")];
+const panels = [...document.querySelectorAll("[role=tabpanel]")];
+const tablist = document.querySelector("[role=tablist]");
+const narrow = matchMedia("(max-width: 960px)");
+const syncOrientation = () => tablist.setAttribute("aria-orientation", narrow.matches ? "horizontal" : "vertical");
+syncOrientation(); narrow.addEventListener("change", syncOrientation);
+
+function setHash(id) {
+  /* sandboxed previews forbid changing the URL: the tab still switches */
+  try { history.replaceState(null, "", "#" + id); } catch (e) {}
+}
+function show(id, focusTab) {
+  if (!panels.some(p => p.dataset.panel === id)) id = "about";
+  panels.forEach(p => p.hidden = p.dataset.panel !== id);
+  tabs.forEach(t => {
+    const on = t.dataset.tab === id;
+    t.setAttribute("aria-selected", on);
+    t.tabIndex = on ? 0 : -1;
+    if (on && focusTab) t.focus();
+  });
+  window.scrollTo({ top: 0 });
+}
+function select(id, focusTab) { setHash(id); show(id, focusTab); document.body.classList.remove("is-first"); }
+
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => select(t.dataset.tab));
+  t.addEventListener("keydown", e => {
+    const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+    let next = null;
+    if (e.key in keys) next = tabs[(i + keys[e.key] + tabs.length) % tabs.length];
+    if (e.key === "Home") next = tabs[0];
+    if (e.key === "End") next = tabs[tabs.length - 1];
+    if (!next) return;
+    e.preventDefault();
+    select(next.dataset.tab, true);
+  });
+});
+document.getElementById("avatar").addEventListener("click", e => { e.preventDefault(); select("about", true); });
+window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+
+document.body.classList.add("is-first");
+show(location.hash.slice(1) || "about");
+</script>
+</body>
+</html>
