@@ -127,10 +127,26 @@
 
   /* ---------- content ---------- */
   main {
+    position: relative;
     background: var(--color-paper);
     padding: var(--space-16) var(--space-16) var(--space-12);
     min-height: calc(100vh - 2 * var(--space-12));
   }
+
+  /* language switch */
+  .lang {
+    position: absolute; top: var(--space-6); right: var(--space-6); z-index: 2;
+    display: flex; border: 1px solid var(--color-line); border-radius: 999px; padding: 2px;
+    background: var(--color-paper);
+  }
+  .lang button {
+    min-width: 44px; min-height: 40px; padding: 0 var(--space-3);
+    border: 0; border-radius: 999px; background: none; cursor: pointer;
+    color: var(--color-tide); font: 700 var(--text-sm)/1 var(--font-body); letter-spacing: 0.04em;
+    transition: background-color var(--motion-150) var(--ease-out), color var(--motion-150) var(--ease-out);
+  }
+  .lang button:hover { color: var(--color-deep); }
+  .lang button[aria-pressed="true"] { background: var(--color-deep); color: var(--color-paper); }
   [role="tabpanel"][hidden] { display: none; }
   [role="tabpanel"]:focus { outline: none; }
   [role="tabpanel"]:focus-visible { outline: 2px solid var(--color-line); outline-offset: 8px; }
@@ -233,7 +249,8 @@
     .tab { flex-direction: column; justify-content: center; gap: var(--space-1); min-height: 64px; padding: var(--space-2) var(--space-3); font-size: var(--text-sm); text-align: center; }
     .tab::before { left: var(--space-2); right: var(--space-2); top: auto; bottom: 0; width: auto; height: 3px; transform: scaleX(0); }
     .tab[aria-selected="true"]::before { transform: scaleX(1); }
-    main { padding: var(--space-12) var(--space-6); min-height: 100vh; }
+    main { padding: var(--space-16) var(--space-6) var(--space-12); min-height: 100vh; }
+    .lang { top: var(--space-4); right: var(--space-4); }
     .hero { margin-bottom: var(--space-16); }
   }
   @media (max-width: 600px) {
@@ -251,122 +268,252 @@
 </style>
 </head>
 <body>
-<a class="skip" href="#content">Skip to content</a>
+<a class="skip" href="#content" data-ui="skip">Skip to content</a>
 
 <div class="shell">
-  <nav class="rail" aria-label="Sections">
+  <nav class="rail" aria-label="Sections" id="rail">
     <a class="avatar" href="#about" id="avatar" aria-label="Back to About"></a>
     <ul class="tabs" role="tablist" aria-orientation="vertical">
-      <li role="presentation"><button class="tab" role="tab" id="tab-about" data-tab="about" aria-controls="panel-about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>About</span></button></li>
-      <li role="presentation"><button class="tab" role="tab" id="tab-projects" data-tab="projects" aria-controls="panel-projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg><span>Projects</span></button></li>
-      <li role="presentation"><button class="tab" role="tab" id="tab-experience" data-tab="experience" aria-controls="panel-experience"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg><span>Experience</span></button></li>
-      <li role="presentation"><button class="tab" role="tab" id="tab-skills" data-tab="skills" aria-controls="panel-skills"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span>Skills</span></button></li>
-      <li role="presentation"><button class="tab" role="tab" id="tab-contact" data-tab="contact" aria-controls="panel-contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Contact</span></button></li>
+      <li role="presentation"><button class="tab" role="tab" id="tab-about" data-tab="about" aria-controls="panel-about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-tablabel="about">About</span></button></li>
+      <li role="presentation"><button class="tab" role="tab" id="tab-projects" data-tab="projects" aria-controls="panel-projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg><span data-tablabel="projects">Projects</span></button></li>
+      <li role="presentation"><button class="tab" role="tab" id="tab-experience" data-tab="experience" aria-controls="panel-experience"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg><span data-tablabel="experience">Experience</span></button></li>
+      <li role="presentation"><button class="tab" role="tab" id="tab-skills" data-tab="skills" aria-controls="panel-skills"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span data-tablabel="skills">Skills</span></button></li>
+      <li role="presentation"><button class="tab" role="tab" id="tab-contact" data-tab="contact" aria-controls="panel-contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-tablabel="contact">Contact</span></button></li>
     </ul>
   </nav>
 
   <main id="content" tabindex="-1">
-    <noscript><p>This site needs JavaScript to show its sections.</p></noscript>
+    <div class="lang" role="group" aria-label="Language / Lingua">
+      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      <button type="button" data-lang="it" lang="it" aria-label="Italiano">IT</button>
+    </div>
+    <div id="panels"></div>
+    <noscript><p>This site needs JavaScript to show its sections. / Questo sito ha bisogno di JavaScript per mostrare le sezioni.</p></noscript>
   </main>
 </div>
 
 <script>
 /* =========================================================
-   EDIT HERE. Everything on the page comes from this object.
+   EDIT HERE. Everything on the page comes from these objects.
+   COMMON is shared by both languages; CONTENT.en and CONTENT.it
+   hold the texts. Keep the two languages in the same shape.
    ========================================================= */
-const SITE = {
+const COMMON = {
   name: "Francesco Marrone",
   initials: "FM",
   photo: "",                       // e.g. "img/me.jpg" (leave empty to show initials)
-  role: "Computer Engineering student",
-  motto: "I try to be creative and curious. Engineering is just the excuse.",
   email: "francescomarrone557@gmail.com",
-  location: "Bologna, Italy",
   links: [
     { label: "GitHub",   url: "https://github.com/frawss" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/francesco-marrone-9297bb2b0/" }
-  ],
-  about: [
-    "I'm 22 and about to graduate in Computer Engineering. My thesis is a Python pipeline that trains and picks machine learning models while keeping an eye on the bill: how much accuracy you get for the cost you spend.",
-    "In my free time I write code for Arduino and such, I'm building a small file database and server in C, and as a freelancer I've made websites for professionals and helped some of them fit AI tools for their workflows.",
-    "I spent four years as a lifeguard. That's where I learned to work in a team, and to keep watching carefully even when nothing happens. Turns out coding feels similar."
-  ],
-  interests: ["Machine learning pipelines", "Model selection and cost", "Embedded C", "Microcontrollers", "Web development", "AI in everyday workflows"],
-
-  projects: [
-    {
-      title: "ML pipelines with computational cost in mind",
-      where: "Bachelor's thesis, supervised by Prof. Andrea Borghesi",
-      when: "2026",
-      points: [
-        "Automated Python pipeline that trains and selects ML models, looking for the best trade-off between quality and computational cost.",
-        "Experiments in Jupyter with scikit-learn on three datasets (breast cancer, digits, adult), repeated across several random seeds to check how stable the results are."
-      ],
-      tags: ["Python", "scikit-learn", "Jupyter"],
-      link: null                    // e.g. { label: "Repository", url: "https://github.com/..." }
-    },
-    {
-      title: "File database and server in C",
-      where: "Personal project, in progress",
-      when: "2026",
-      points: [
-        "Custom storage engine in C for storing files, written from scratch without SQL or SQLite.",
-        "Server that connects two computers, with a Python client and a Qt interface (PySide6) shipped through an installer."
-      ],
-      tags: ["C", "Networking", "Python", "PySide6"],
-      link: null
-    },
-    {
-      title: "Arduino and ESP32 projects",
-      where: "Personal projects",
-      when: "",
-      points: [ "Small embedded projects programmed in C on Arduino and ESP32 boards." ],
-      tags: ["C", "Arduino", "ESP32"],
-      link: null
-    }
-  ],
-
-  experience: [
-    {
-      title: "Freelance web developer",
-      where: "Self-employed",
-      when: "Until today",
-      points: [
-        "Websites for professionals.",
-        "Integration of AI tools into the daily workflow of professional offices."
-      ],
-      tags: ["HTML", "CSS", "JavaScript", "AI tools"]
-    },
-    {
-      title: "Lifeguard",
-      where: "LIFEGUARD Italia",
-      when: "4 years",
-      points: [ "Swimmer safety as part of a lifeguard team." ],
-      tags: ["cooperation","teamwork"]
-    }
-  ],
-
-  skills: [
-    { group: "Machine learning", items: ["Python", "scikit-learn", "Jupyter", "Model selection", "Multi-seed experiments"] },
-    { group: "Embedded and systems", items: ["C", "Arduino", "ESP32"] },
-    { group: "Web and tools", items: ["HTML, CSS, JavaScript", "AI tools for professionals", "PySide6 (Qt)", "Go (studying)"] },
-    { group: "Languages", items: ["Italian (native)", "English (C1)"] }
-  ],
-
-  /* My hobbies: shown under "About me". Change the text to match what you really do */
-  hobbies: [
-    { name: "Sport", icon: "sport",
-      text: "Sport is how I switch off. After a day of lectures or a long debugging session, moving is the quickest way I know to clear my head, and four years as a lifeguard made staying in shape part of the job. I enjoy playing as much as watching, especially with friends." },
-    { name: "Cinema", icon: "cinema",
-      text: "I like films that keep me thinking on the way home, and I'm usually the one who wants to talk about the ending. I watch a bit of everything, from new releases to older films someone insisted I had to see." },
-    { name: "Music", icon: "music",
-      text: "Music is on almost all the time: while I study, while I code, in the car. The playlist changes with what I'm doing, something calm while I write the thesis and something louder when the code finally works." }
   ]
 };
 
+const CONTENT = {
+  /* ------------------------------ ENGLISH ------------------------------ */
+  en: {
+    ui: {
+      description: "Computer Engineering student. Machine learning pipelines in Python, C on microcontrollers, websites for professionals.",
+      skip: "Skip to content",
+      sections: "Sections",
+      backToAbout: "Back to About",
+      tabs: { about: "About", projects: "Projects", experience: "Experience", skills: "Skills", contact: "Contact" },
+      aboutMe: "About me",
+      hobbies: "My hobbies",
+      whereToFind: "Where to find me",
+      basedIn: "Based in",
+      email: "Email",
+      online: "Online",
+      into: "What I'm into",
+      builtWith: "Built with",
+      newTab: " (opens in a new tab)",
+      contactLine: "Write me about an internship, a project or a collaboration.",
+      hosted: "Hosted on GitHub Pages."
+    },
+    role: "Computer Engineering student",
+    motto: "I try to be creative and curious. Engineering is just the excuse.",
+    location: "Bologna, Italy",
+    about: [
+      "I'm 22 and about to graduate in Computer Engineering. My thesis is a Python pipeline that trains and picks machine learning models while keeping an eye on the bill: how much accuracy you get for the cost you spend.",
+      "In my free time I write code for Arduino and such, I'm building a small file database and server in C, and as a freelancer I've made websites for professionals and helped some of them fit AI tools for their workflows.",
+      "I spent four years as a lifeguard. That's where I learned to work in a team, and to keep watching carefully even when nothing happens. Turns out coding feels similar."
+    ],
+    interests: ["Machine learning pipelines", "Model selection and cost", "Embedded C", "Microcontrollers", "Web development", "AI in everyday workflows"],
+
+    projects: [
+      {
+        title: "ML pipelines with computational cost in mind",
+        where: "Bachelor's thesis, supervised by Prof. Andrea Borghesi",
+        when: "2026",
+        points: [
+          "Automated Python pipeline that trains and selects ML models, looking for the best trade-off between quality and computational cost.",
+          "Experiments in Jupyter with scikit-learn on three datasets (breast cancer, digits, adult), repeated across several random seeds to check how stable the results are."
+        ],
+        tags: ["Python", "scikit-learn", "Jupyter"],
+        link: null                    // e.g. { label: "Repository", url: "https://github.com/..." }
+      },
+      {
+        title: "File database and server in C",
+        where: "Personal project, in progress",
+        when: "2026",
+        points: [
+          "Custom storage engine in C for storing files, written from scratch without SQL or SQLite.",
+          "Server that connects two computers, with a Python client and a Qt interface (PySide6) shipped through an installer."
+        ],
+        tags: ["C", "Networking", "Python", "PySide6"],
+        link: null
+      },
+      {
+        title: "Arduino and ESP32 projects",
+        where: "Personal projects",
+        when: "",
+        points: [ "Small embedded projects programmed in C on Arduino and ESP32 boards." ],
+        tags: ["C", "Arduino", "ESP32"],
+        link: null
+      }
+    ],
+
+    experience: [
+      {
+        title: "Freelance web developer",
+        where: "Self-employed",
+        when: "Until today",
+        points: [
+          "Websites for professionals.",
+          "Integration of AI tools into the daily workflow of professional offices."
+        ],
+        tags: ["HTML", "CSS", "JavaScript", "AI tools"]
+      },
+      {
+        title: "Lifeguard",
+        where: "LIFEGUARD Italia",
+        when: "4 years",
+        points: [ "Swimmer safety as part of a lifeguard team." ],
+        tags: ["cooperation", "teamwork"]
+      }
+    ],
+
+    skills: [
+      { group: "Machine learning", items: ["Python", "scikit-learn", "Jupyter", "Model selection", "Multi-seed experiments"] },
+      { group: "Embedded and systems", items: ["C", "Arduino", "ESP32"] },
+      { group: "Web and tools", items: ["HTML, CSS, JavaScript", "AI tools for professionals", "PySide6 (Qt)", "Go (studying)"] },
+      { group: "Languages", items: ["Italian (native)", "English (C1)"] }
+    ],
+
+    hobbies: [
+      { name: "Sport", icon: "sport",
+        text: "Sport is how I switch off. After a day of lectures or a long debugging session, moving is the quickest way I know to clear my head, and four years as a lifeguard made staying in shape part of the job. I enjoy playing as much as watching, especially with friends." },
+      { name: "Cinema", icon: "cinema",
+        text: "I like films that keep me thinking on the way home, and I'm usually the one who wants to talk about the ending. I watch a bit of everything, from new releases to older films someone insisted I had to see." },
+      { name: "Music", icon: "music",
+        text: "Music is on almost all the time: while I study, while I code, in the car. The playlist changes with what I'm doing, something calm while I write the thesis and something louder when the code finally works." }
+    ]
+  },
+
+  /* ------------------------------ ITALIANO ----------------------------- */
+  it: {
+    ui: {
+      description: "Studente di Ingegneria Informatica. Pipeline di machine learning in Python, C sui microcontrollori, siti web per professionisti.",
+      skip: "Vai al contenuto",
+      sections: "Sezioni",
+      backToAbout: "Torna a Chi sono",
+      tabs: { about: "Chi sono", projects: "Progetti", experience: "Esperienze", skills: "Competenze", contact: "Contatti" },
+      aboutMe: "Chi sono",
+      hobbies: "I miei hobby",
+      whereToFind: "Dove trovarmi",
+      basedIn: "Vivo a",
+      email: "Email",
+      online: "Online",
+      into: "Cosa mi appassiona",
+      builtWith: "Realizzato con",
+      newTab: " (si apre in una nuova scheda)",
+      contactLine: "Scrivimi per un tirocinio, un progetto o una collaborazione.",
+      hosted: "Ospitato su GitHub Pages."
+    },
+    role: "Studente di Ingegneria Informatica",
+    motto: "Provo a essere creativo e curioso. L'ingegneria è solo una scusa.",
+    location: "Bologna, Italia",
+    about: [
+      "Ho 22 anni e sto per laurearmi in Ingegneria Informatica. La mia tesi è una pipeline in Python che addestra e sceglie modelli di machine learning tenendo d'occhio il conto: quanta accuratezza ottieni per quello che spendi.",
+      "Nel tempo libero programmo Arduino e simili, sto costruendo un piccolo database di file e un server in C e, come freelance, ho realizzato siti web per professionisti e ho aiutato alcuni di loro a portare strumenti di IA nel proprio lavoro.",
+      "Ho fatto il bagnino per quattro anni. Lì ho imparato a lavorare in squadra e a restare attento anche quando non succede niente. A quanto pare, programmare è simile."
+    ],
+    interests: ["Pipeline di machine learning", "Scelta dei modelli e costi", "C embedded", "Microcontrollori", "Sviluppo web", "IA nel lavoro di tutti i giorni"],
+
+    projects: [
+      {
+        title: "Pipeline di ML attente al costo computazionale",
+        where: "Tesi triennale, relatore Prof. Andrea Borghesi",
+        when: "2026",
+        points: [
+          "Pipeline automatizzata in Python che addestra e seleziona modelli di ML, cercando il miglior compromesso tra qualità e costo computazionale.",
+          "Esperimenti in Jupyter con scikit-learn su tre dataset (breast cancer, digits, adult), ripetuti con diversi seed casuali per verificare quanto sono stabili i risultati."
+        ],
+        tags: ["Python", "scikit-learn", "Jupyter"],
+        link: null
+      },
+      {
+        title: "Database di file e server in C",
+        where: "Progetto personale, in corso",
+        when: "2026",
+        points: [
+          "Motore di archiviazione scritto da zero in C per salvare file, senza SQL né SQLite.",
+          "Server che collega due computer, con un client in Python e un'interfaccia Qt (PySide6) distribuita con un installer."
+        ],
+        tags: ["C", "Networking", "Python", "PySide6"],
+        link: null
+      },
+      {
+        title: "Progetti con Arduino ed ESP32",
+        where: "Progetti personali",
+        when: "",
+        points: [ "Piccoli progetti embedded programmati in C su schede Arduino ed ESP32." ],
+        tags: ["C", "Arduino", "ESP32"],
+        link: null
+      }
+    ],
+
+    experience: [
+      {
+        title: "Web developer freelance",
+        where: "Libero professionista",
+        when: "Ad oggi",
+        points: [
+          "Siti web per professionisti.",
+          "Integrazione di strumenti di IA nel lavoro quotidiano degli studi professionali."
+        ],
+        tags: ["HTML", "CSS", "JavaScript", "Strumenti di IA"]
+      },
+      {
+        title: "Bagnino",
+        where: "LIFEGUARD Italia",
+        when: "4 anni",
+        points: [ "Sicurezza dei bagnanti come parte di una squadra di salvataggio." ],
+        tags: ["collaborazione", "lavoro di squadra"]
+      }
+    ],
+
+    skills: [
+      { group: "Machine learning", items: ["Python", "scikit-learn", "Jupyter", "Selezione dei modelli", "Esperimenti con più seed"] },
+      { group: "Embedded e sistemi", items: ["C", "Arduino", "ESP32"] },
+      { group: "Web e strumenti", items: ["HTML, CSS, JavaScript", "Strumenti di IA per professionisti", "PySide6 (Qt)", "Go (in studio)"] },
+      { group: "Lingue", items: ["Italiano (madrelingua)", "Inglese (C1)"] }
+    ],
+
+    hobbies: [
+      { name: "Sport", icon: "sport",
+        text: "Lo sport è il mio modo di staccare. Dopo una giornata di lezioni o una lunga sessione di debug, muovermi è il modo più veloce che conosco per svuotare la testa, e quattro anni da bagnino hanno reso il tenermi in forma parte del lavoro. Mi piace giocare quanto guardare, soprattutto con gli amici." },
+      { name: "Cinema", icon: "cinema",
+        text: "Mi piacciono i film che mi lasciano pensieroso sulla strada di casa, e di solito sono quello che vuole parlare del finale. Guardo un po' di tutto, dalle nuove uscite ai film più vecchi che qualcuno ha insistito perché vedessi." },
+      { name: "Musica", icon: "music",
+        text: "La musica è accesa quasi sempre: mentre studio, mentre programmo, in macchina. La playlist cambia in base a quello che sto facendo: qualcosa di tranquillo mentre scrivo la tesi e qualcosa di più forte quando il codice finalmente funziona." }
+    ]
+  }
+};
+
 /* ---------- rendering, no need to touch below ---------- */
+const LANGS = ["en", "it"];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const linkTag = l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}<span class="sr"> (opens in a new tab)</span></a>`;
 
 const ICONS = {
   sport:  '<circle cx="20" cy="20" r="15"/><path d="M20 5c-4 4-6 9-6 15s2 11 6 15M20 5c4 4 6 9 6 15s-2 11-6 15M5 20h30"/>',
@@ -374,83 +521,121 @@ const ICONS = {
   music:  '<path d="M15 29V9l18-4v20"/><circle cx="11" cy="29" r="4"/><circle cx="29" cy="25" r="4"/>'
 };
 
-const entry = e => `
-  <li class="entry">
-    <p class="when">${esc(e.when || "")}</p>
-    <div>
-      <h3>${esc(e.title)}</h3>
-      <p class="where">${esc(e.where)}</p>
-      <ul class="points">${e.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
-      ${e.tags && e.tags.length ? `<p class="stack"><b>Built with</b> ${e.tags.map(esc).join(", ")}</p>` : ""}
-      ${e.link ? `<p class="stack">${linkTag(e.link)}</p>` : ""}
-    </div>
-  </li>`;
-
-const panel = (id, inner) => `<section id="panel-${id}" data-panel="${id}" role="tabpanel" aria-labelledby="tab-${id}" tabindex="0" hidden>${inner}</section>`;
-
-document.getElementById("content").innerHTML =
-  panel("about", `
-    <header class="hero">
-      <p class="hero-name"><strong>${esc(SITE.name)}</strong>, ${esc(SITE.role.toLowerCase())}</p>
-      <h1 class="motto">${esc(SITE.motto)}</h1>
-    </header>
-    <div class="block">
-      <h2>About me</h2>
-      <div class="prose">${SITE.about.map(p => `<p>${esc(p)}</p>`).join("")}</div>
-    </div>
-    <div class="block">
-      <h2>My hobbies</h2>
-      <ul class="hobbies">
-        ${SITE.hobbies.map(h => `
-          <li class="hobby">
-            <svg viewBox="0 0 40 40" aria-hidden="true">${ICONS[h.icon] || ""}</svg>
-            <div>
-              <h3>${esc(h.name)}</h3>
-              <p>${esc(h.text)}</p>
-            </div>
-          </li>`).join("")}
-      </ul>
-    </div>
-    <div class="block">
-      <h2>Where to find me</h2>
-      <dl class="facts">
-        <dt>Based in</dt><dd>${esc(SITE.location)}</dd>
-        <dt>Email</dt><dd><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></dd>
-        <dt>Online</dt><dd><ul>${SITE.links.map(l => `<li>${linkTag(l)}</li>`).join("")}</ul></dd>
-      </dl>
-    </div>
-    <div class="block">
-      <h2>What I'm into</h2>
-      <ul class="plain-list">${SITE.interests.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
-    </div>`) +
-  panel("projects", `
-    <h2 class="panel-title">Projects</h2>
-    <ul class="entries">${SITE.projects.map(entry).join("")}</ul>`) +
-  panel("experience", `
-    <h2 class="panel-title">Experience</h2>
-    <ul class="entries">${SITE.experience.map(entry).join("")}</ul>`) +
-  panel("skills", `
-    <h2 class="panel-title">Skills</h2>
-    <div class="skills">
-      ${SITE.skills.map(s => `<div><h3>${esc(s.group)}</h3><ul>${s.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}
-    </div>`) +
-  panel("contact", `
-    <h2 class="panel-title">Contact</h2>
-    <p class="muted">Write me about an internship, a project or a collaboration.</p>
-    <a class="mail" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`) +
-  `<footer>© ${new Date().getFullYear()} ${esc(SITE.name)}. Hosted on GitHub Pages.</footer>`;
-
 /* visually hidden helper for screen-reader-only text */
 document.head.insertAdjacentHTML("beforeend", "<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>");
 
-document.title = `${SITE.name} | ${SITE.role}`;
-document.getElementById("avatar").innerHTML = SITE.photo
-  ? `<img src="${esc(SITE.photo)}" alt="">`
-  : `<span aria-hidden="true">${esc(SITE.initials)}</span>`;
+document.getElementById("avatar").innerHTML = COMMON.photo
+  ? `<img src="${esc(COMMON.photo)}" alt="">`
+  : `<span aria-hidden="true">${esc(COMMON.initials)}</span>`;
+
+let currentLang = "en";
+
+function render(lang) {
+  const T = CONTENT[lang], U = T.ui;
+  currentLang = lang;
+
+  const linkTag = l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}<span class="sr">${esc(U.newTab)}</span></a>`;
+  const entry = e => `
+    <li class="entry">
+      <p class="when">${esc(e.when || "")}</p>
+      <div>
+        <h3>${esc(e.title)}</h3>
+        <p class="where">${esc(e.where)}</p>
+        <ul class="points">${e.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+        ${e.tags && e.tags.length ? `<p class="stack"><b>${esc(U.builtWith)}</b> ${e.tags.map(esc).join(", ")}</p>` : ""}
+        ${e.link ? `<p class="stack">${linkTag(e.link)}</p>` : ""}
+      </div>
+    </li>`;
+  const panel = (id, inner) => `<section id="panel-${id}" data-panel="${id}" role="tabpanel" aria-labelledby="tab-${id}" tabindex="0" hidden>${inner}</section>`;
+
+  document.getElementById("panels").innerHTML =
+    panel("about", `
+      <header class="hero">
+        <p class="hero-name"><strong>${esc(COMMON.name)}</strong>, ${esc(T.role.toLowerCase())}</p>
+        <h1 class="motto">${esc(T.motto)}</h1>
+      </header>
+      <div class="block">
+        <h2>${esc(U.aboutMe)}</h2>
+        <div class="prose">${T.about.map(p => `<p>${esc(p)}</p>`).join("")}</div>
+      </div>
+      <div class="block">
+        <h2>${esc(U.hobbies)}</h2>
+        <ul class="hobbies">
+          ${T.hobbies.map(h => `
+            <li class="hobby">
+              <svg viewBox="0 0 40 40" aria-hidden="true">${ICONS[h.icon] || ""}</svg>
+              <div>
+                <h3>${esc(h.name)}</h3>
+                <p>${esc(h.text)}</p>
+              </div>
+            </li>`).join("")}
+        </ul>
+      </div>
+      <div class="block">
+        <h2>${esc(U.whereToFind)}</h2>
+        <dl class="facts">
+          <dt>${esc(U.basedIn)}</dt><dd>${esc(T.location)}</dd>
+          <dt>${esc(U.email)}</dt><dd><a href="mailto:${esc(COMMON.email)}">${esc(COMMON.email)}</a></dd>
+          <dt>${esc(U.online)}</dt><dd><ul>${COMMON.links.map(l => `<li>${linkTag(l)}</li>`).join("")}</ul></dd>
+        </dl>
+      </div>
+      <div class="block">
+        <h2>${esc(U.into)}</h2>
+        <ul class="plain-list">${T.interests.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+      </div>`) +
+    panel("projects", `
+      <h2 class="panel-title">${esc(U.tabs.projects)}</h2>
+      <ul class="entries">${T.projects.map(entry).join("")}</ul>`) +
+    panel("experience", `
+      <h2 class="panel-title">${esc(U.tabs.experience)}</h2>
+      <ul class="entries">${T.experience.map(entry).join("")}</ul>`) +
+    panel("skills", `
+      <h2 class="panel-title">${esc(U.tabs.skills)}</h2>
+      <div class="skills">
+        ${T.skills.map(s => `<div><h3>${esc(s.group)}</h3><ul>${s.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}
+      </div>`) +
+    panel("contact", `
+      <h2 class="panel-title">${esc(U.tabs.contact)}</h2>
+      <p class="muted">${esc(U.contactLine)}</p>
+      <a class="mail" href="mailto:${esc(COMMON.email)}">${esc(COMMON.email)}</a>`) +
+    `<footer>© ${new Date().getFullYear()} ${esc(COMMON.name)}. ${esc(U.hosted)}</footer>`;
+
+  /* static chrome */
+  document.documentElement.lang = lang;
+  document.title = `${COMMON.name} | ${T.role}`;
+  document.querySelector('meta[name="description"]').setAttribute("content", U.description);
+  document.querySelector('[data-ui="skip"]').textContent = U.skip;
+  document.getElementById("rail").setAttribute("aria-label", U.sections);
+  document.getElementById("avatar").setAttribute("aria-label", U.backToAbout);
+  document.querySelectorAll("[data-tablabel]").forEach(el => el.textContent = U.tabs[el.dataset.tablabel]);
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+}
+
+/* language: ?lang=it in the link, then the visitor's last choice, then the browser language */
+function initialLang() {
+  const fromUrl = new URLSearchParams(location.search).get("lang");
+  if (LANGS.includes(fromUrl)) return fromUrl;
+  try { const saved = localStorage.getItem("lang"); if (LANGS.includes(saved)) return saved; } catch (e) {}
+  return (navigator.language || "").toLowerCase().startsWith("it") ? "it" : "en";
+}
+
+function setLang(lang, byUser) {
+  if (!LANGS.includes(lang) || lang === currentLang) return;
+  const open = (getPanels().find(p => !p.hidden) || {}).dataset?.panel || "about";
+  const y = window.scrollY;
+  render(lang);
+  show(open);
+  window.scrollTo(0, y);
+  document.body.classList.remove("is-first");
+  if (byUser) {
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    try { history.replaceState(null, "", "?lang=" + lang + location.hash); } catch (e) {}
+  }
+}
 
 /* ---------- tabs: URL hash gives each section its own link ---------- */
 const tabs = [...document.querySelectorAll("[role=tab]")];
-const panels = [...document.querySelectorAll("[role=tabpanel]")];
+const getPanels = () => [...document.querySelectorAll("[role=tabpanel]")];
 const tablist = document.querySelector("[role=tablist]");
 const narrow = matchMedia("(max-width: 960px)");
 const syncOrientation = () => tablist.setAttribute("aria-orientation", narrow.matches ? "horizontal" : "vertical");
@@ -461,6 +646,7 @@ function setHash(id) {
   try { history.replaceState(null, "", "#" + id); } catch (e) {}
 }
 function show(id, focusTab) {
+  const panels = getPanels();
   if (!panels.some(p => p.dataset.panel === id)) id = "about";
   panels.forEach(p => p.hidden = p.dataset.panel !== id);
   tabs.forEach(t => {
@@ -489,7 +675,11 @@ tabs.forEach((t, i) => {
 document.getElementById("avatar").addEventListener("click", e => { e.preventDefault(); select("about", true); });
 window.addEventListener("hashchange", () => show(location.hash.slice(1)));
 
+document.querySelectorAll(".lang button").forEach(b =>
+  b.addEventListener("click", () => setLang(b.dataset.lang, true)));
+
 document.body.classList.add("is-first");
+render(initialLang());
 show(location.hash.slice(1) || "about");
 </script>
 </body>
