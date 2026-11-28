@@ -326,6 +326,7 @@ const CONTENT = {
       online: "Online",
       into: "What I'm into",
       builtWith: "Built with",
+      usedSkills: "Skills",
       newTab: " (opens in a new tab)",
       contactLine: "Write me about an internship, a project or a collaboration.",
       hosted: "Hosted on GitHub Pages."
@@ -334,7 +335,7 @@ const CONTENT = {
     motto: "I try to be creative and curious. Engineering is just the excuse.",
     location: "Bologna, Italy",
     about: [
-      "I'm 22 and about to graduate in Computer Engineering. My thesis is a Python pipeline that trains and picks machine learning models while keeping an eye on the bill: how much accuracy you get for the cost you spend.",
+      "I'm 22. I've wrapped up my Bachelor's thesis in Computer Engineering and I'm starting a Master's at the University of Bologna, aiming for embedded systems and robotics mixed with machine learning and algorithms. My thesis was a Python pipeline that trains and picks machine learning models while keeping an eye on the bill: how much accuracy you get for the cost you spend.",
       "In my free time I write code for Arduino and such, I'm building a small file database and server in C, and as a freelancer I've made websites for professionals and helped some of them fit AI tools for their workflows.",
       "I spent four years as a lifeguard. That's where I learned to work in a team, and to keep watching carefully even when nothing happens. Turns out coding feels similar."
     ],
@@ -406,7 +407,7 @@ const CONTENT = {
       { name: "Cinema", icon: "cinema",
         text: "I like films that keep me thinking on the way home, and I'm usually the one who wants to talk about the ending. I watch a bit of everything, from new releases to older films someone insisted I had to see." },
       { name: "Music", icon: "music",
-        text: "Music is on almost all the time: while I study, while I code, in the car. The playlist changes with what I'm doing, something calm while I write the thesis and something louder when the code finally works." }
+        text: "Music is on almost all the time: while I study, while I code, in the car. The playlist changes with what I'm doing, something calm while I study and something louder when the code finally works." }
     ]
   },
 
@@ -426,6 +427,7 @@ const CONTENT = {
       online: "Online",
       into: "Cosa mi appassiona",
       builtWith: "Realizzato con",
+      usedSkills: "Competenze",
       newTab: " (si apre in una nuova scheda)",
       contactLine: "Scrivimi per un tirocinio, un progetto o una collaborazione.",
       hosted: "Ospitato su GitHub Pages."
@@ -434,7 +436,7 @@ const CONTENT = {
     motto: "Provo a essere creativo e curioso. L'ingegneria è solo una scusa.",
     location: "Bologna, Italia",
     about: [
-      "Ho 22 anni e sto per laurearmi in Ingegneria Informatica. La mia tesi è una pipeline in Python che addestra e sceglie modelli di machine learning tenendo d'occhio il conto: quanta accuratezza ottieni per quello che spendi.",
+      "Ho 22 anni. Ho chiuso la tesi triennale in Ingegneria Informatica e sto iniziando la magistrale all'Università di Bologna, puntando su sistemi embedded e robotica insieme a machine learning e algoritmi. La mia tesi è stata una pipeline in Python che addestra e sceglie modelli di machine learning tenendo d'occhio il conto: quanta accuratezza ottieni per quello che spendi.",
       "Nel tempo libero programmo Arduino e simili, sto costruendo un piccolo database di file e un server in C e, come freelance, ho realizzato siti web per professionisti e ho aiutato alcuni di loro a portare strumenti di IA nel proprio lavoro.",
       "Ho fatto il bagnino per quattro anni. Lì ho imparato a lavorare in squadra e a restare attento anche quando non succede niente. A quanto pare, programmare è simile."
     ],
@@ -506,7 +508,7 @@ const CONTENT = {
       { name: "Cinema", icon: "cinema",
         text: "Mi piacciono i film che mi lasciano pensieroso sulla strada di casa, e di solito sono quello che vuole parlare del finale. Guardo un po' di tutto, dalle nuove uscite ai film più vecchi che qualcuno ha insistito perché vedessi." },
       { name: "Musica", icon: "music",
-        text: "La musica è accesa quasi sempre: mentre studio, mentre programmo, in macchina. La playlist cambia in base a quello che sto facendo: qualcosa di tranquillo mentre scrivo la tesi e qualcosa di più forte quando il codice finalmente funziona." }
+        text: "La musica è accesa quasi sempre: mentre studio, mentre programmo, in macchina. La playlist cambia in base a quello che sto facendo: qualcosa di tranquillo mentre studio e qualcosa di più forte quando il codice finalmente funziona." }
     ]
   }
 };
@@ -535,14 +537,14 @@ function render(lang) {
   currentLang = lang;
 
   const linkTag = l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}<span class="sr">${esc(U.newTab)}</span></a>`;
-  const entry = e => `
+  const entry = (e, label) => `
     <li class="entry">
       <p class="when">${esc(e.when || "")}</p>
       <div>
         <h3>${esc(e.title)}</h3>
         <p class="where">${esc(e.where)}</p>
         <ul class="points">${e.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
-        ${e.tags && e.tags.length ? `<p class="stack"><b>${esc(U.builtWith)}</b> ${e.tags.map(esc).join(", ")}</p>` : ""}
+        ${e.tags && e.tags.length ? `<p class="stack"><b>${esc(label)}</b> ${e.tags.map(esc).join(", ")}</p>` : ""}
         ${e.link ? `<p class="stack">${linkTag(e.link)}</p>` : ""}
       </div>
     </li>`;
@@ -585,10 +587,10 @@ function render(lang) {
       </div>`) +
     panel("projects", `
       <h2 class="panel-title">${esc(U.tabs.projects)}</h2>
-      <ul class="entries">${T.projects.map(entry).join("")}</ul>`) +
+      <ul class="entries">${T.projects.map(e => entry(e, U.builtWith)).join("")}</ul>`) +
     panel("experience", `
       <h2 class="panel-title">${esc(U.tabs.experience)}</h2>
-      <ul class="entries">${T.experience.map(entry).join("")}</ul>`) +
+      <ul class="entries">${T.experience.map(e => entry(e, U.usedSkills)).join("")}</ul>`) +
     panel("skills", `
       <h2 class="panel-title">${esc(U.tabs.skills)}</h2>
       <div class="skills">
