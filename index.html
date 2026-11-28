@@ -276,7 +276,7 @@
     <ul class="tabs" role="tablist" aria-orientation="vertical">
       <li role="presentation"><button class="tab" role="tab" id="tab-about" data-tab="about" aria-controls="panel-about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-tablabel="about">About</span></button></li>
       <li role="presentation"><button class="tab" role="tab" id="tab-projects" data-tab="projects" aria-controls="panel-projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg><span data-tablabel="projects">Projects</span></button></li>
-      <li role="presentation"><button class="tab" role="tab" id="tab-experience" data-tab="experience" aria-controls="panel-experience"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg><span data-tablabel="experience">Experience</span></button></li>
+      <li role="presentation"><button class="tab" role="tab" id="tab-experience" data-tab="experience" aria-controls="panel-experience"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg><span data-tablabel="experience">Work</span></button></li>
       <li role="presentation"><button class="tab" role="tab" id="tab-skills" data-tab="skills" aria-controls="panel-skills"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span data-tablabel="skills">Skills</span></button></li>
       <li role="presentation"><button class="tab" role="tab" id="tab-contact" data-tab="contact" aria-controls="panel-contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-tablabel="contact">Contact</span></button></li>
     </ul>
@@ -317,7 +317,7 @@ const CONTENT = {
       skip: "Skip to content",
       sections: "Sections",
       backToAbout: "Back to About",
-      tabs: { about: "About", projects: "Projects", experience: "Experience", skills: "Skills", contact: "Contact" },
+      tabs: { about: "About", projects: "Projects", experience: "Work", skills: "Skills", contact: "Contact" },
       aboutMe: "About me",
       hobbies: "My hobbies",
       whereToFind: "Where to find me",
@@ -335,7 +335,7 @@ const CONTENT = {
     motto: "I try to be creative and curious. Engineering is just the excuse.",
     location: "Bologna, Italy",
     about: [
-      "I'm 22. I've wrapped up my Bachelor's thesis in Computer Engineering and I'm starting a Master's at the University of Bologna, aiming for embedded systems and robotics mixed with machine learning and algorithms. My thesis was a Python pipeline that trains and picks machine learning models while keeping an eye on the bill: how much accuracy you get for the cost you spend.",
+      "I'm 22 and about to graduate in Computer Engineering. My thesis is a Python pipeline that trains and picks machine learning models while keeping an eye on the bill: how much accuracy you get for the cost you spend.",
       "In my free time I write code for Arduino and such, I'm building a small file database and server in C, and as a freelancer I've made websites for professionals and helped some of them fit AI tools for their workflows.",
       "I spent four years as a lifeguard. That's where I learned to work in a team, and to keep watching carefully even when nothing happens. Turns out coding feels similar."
     ],
@@ -407,7 +407,7 @@ const CONTENT = {
       { name: "Cinema", icon: "cinema",
         text: "I like films that keep me thinking on the way home, and I'm usually the one who wants to talk about the ending. I watch a bit of everything, from new releases to older films someone insisted I had to see." },
       { name: "Music", icon: "music",
-        text: "Music is on almost all the time: while I study, while I code, in the car. The playlist changes with what I'm doing, something calm while I study and something louder when the code finally works." }
+        text: "Music is on almost all the time: while I study, while I code, in the car. The playlist changes with what I'm doing, something calm while I write the thesis and something louder when the code finally works." }
     ]
   },
 
@@ -418,7 +418,7 @@ const CONTENT = {
       skip: "Vai al contenuto",
       sections: "Sezioni",
       backToAbout: "Torna a Chi sono",
-      tabs: { about: "Chi sono", projects: "Progetti", experience: "Esperienze", skills: "Competenze", contact: "Contatti" },
+      tabs: { about: "Chi sono", projects: "Progetti", experience: "Lavoro", skills: "Competenze", contact: "Contatti" },
       aboutMe: "Chi sono",
       hobbies: "I miei hobby",
       whereToFind: "Dove trovarmi",
@@ -436,7 +436,7 @@ const CONTENT = {
     motto: "Provo a essere creativo e curioso. L'ingegneria è solo una scusa.",
     location: "Bologna, Italia",
     about: [
-      "Ho 22 anni. Ho chiuso la tesi triennale in Ingegneria Informatica e sto iniziando la magistrale all'Università di Bologna, puntando su sistemi embedded e robotica insieme a machine learning e algoritmi. La mia tesi è stata una pipeline in Python che addestra e sceglie modelli di machine learning tenendo d'occhio il conto: quanta accuratezza ottieni per quello che spendi.",
+      "Ho 22 anni e sto per laurearmi in Ingegneria Informatica. La mia tesi è una pipeline in Python che addestra e sceglie modelli di machine learning tenendo d'occhio il conto: quanta accuratezza ottieni per quello che spendi.",
       "Nel tempo libero programmo Arduino e simili, sto costruendo un piccolo database di file e un server in C e, come freelance, ho realizzato siti web per professionisti e ho aiutato alcuni di loro a portare strumenti di IA nel proprio lavoro.",
       "Ho fatto il bagnino per quattro anni. Lì ho imparato a lavorare in squadra e a restare attento anche quando non succede niente. A quanto pare, programmare è simile."
     ],
@@ -508,7 +508,7 @@ const CONTENT = {
       { name: "Cinema", icon: "cinema",
         text: "Mi piacciono i film che mi lasciano pensieroso sulla strada di casa, e di solito sono quello che vuole parlare del finale. Guardo un po' di tutto, dalle nuove uscite ai film più vecchi che qualcuno ha insistito perché vedessi." },
       { name: "Musica", icon: "music",
-        text: "La musica è accesa quasi sempre: mentre studio, mentre programmo, in macchina. La playlist cambia in base a quello che sto facendo: qualcosa di tranquillo mentre studio e qualcosa di più forte quando il codice finalmente funziona." }
+        text: "La musica è accesa quasi sempre: mentre studio, mentre programmo, in macchina. La playlist cambia in base a quello che sto facendo: qualcosa di tranquillo mentre scrivo la tesi e qualcosa di più forte quando il codice finalmente funziona." }
     ]
   }
 };
