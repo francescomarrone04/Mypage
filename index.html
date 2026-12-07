@@ -306,6 +306,90 @@ const COMMON = {
   links: [
     { label: "GitHub",   url: "https://github.com/frawss" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/francesco-marrone-9297bb2b0/" }
+<<<<<<< Updated upstream
+=======
+  ],
+  about: [
+    "I'm 22 and about to graduate in Computer Engineering. My thesis is a Python pipeline that trains and picks machine learning models while keeping an eye on the bill: how much accuracy you get for the cost you spend.",
+    "In my free time I write code for Arduino and such, I'm building a small file database and server in C, and as a freelancer I've made websites for professionals and helped some of them fit AI tools for their workflows.",
+    "I spent four years as a lifeguard. That's where I learned to work in a team, and to keep watching carefully even when nothing happens. Turns out coding feels similar."
+  ],
+  interests: ["Machine learning pipelines", "Model selection and cost", "Embedded C", "Microcontrollers", "Web development", "AI in everyday workflows"],
+
+  projects: [
+    {
+      title: "ML pipelines with computational cost in mind",
+      where: "Bachelor's thesis, supervised by Prof. Andrea Borghesi",
+      when: "2026",
+      points: [
+        "Automated Python pipeline that trains and selects ML models, looking for the best trade-off between quality and computational cost.",
+        "Experiments in Jupyter with scikit-learn on three datasets (breast cancer, digits, adult), repeated across several random seeds to check how stable the results are."
+      ],
+      tags: ["Python", "scikit-learn", "Jupyter"],
+      link: null                    // e.g. { label: "Repository", url: "https://github.com/..." }
+    },
+    {
+      title: "File database and server in C",
+      where: "Personal project, in progress",
+      when: "2026",
+      points: [
+        "Custom storage engine in C for storing files, written from scratch without SQL or SQLite.",
+        "Server that connects two computers, with a Python client and a Qt interface (PySide6) shipped through an installer."
+      ],
+      tags: ["C", "Networking", "Python", "PySide6"],
+      link: null
+    },
+    {
+    
+    title: "Automatic pool water-level control",
+    where: "Team project",
+    when: "2023",
+    points: [
+    "Built an Arduino system that monitors the pool water level with sensors and opens a refill valve when it drops below a set threshold.",
+    "Wrote the control logic in C: sensor reading, threshold check and valve actuation."
+    ],
+    tags: ["C", "Arduino", "Sensors", "Embedded"],
+    link: null
+    }
+    
+  ],
+
+  experience: [
+    {
+      title: "Freelance web developer",
+      where: "Self-employed",
+      when: "Until today",
+      points: [
+        "Websites for professionals.",
+        "Integration of AI tools into the daily workflow of professional offices."
+      ],
+      tags: ["HTML", "CSS", "JavaScript", "AI tools"]
+    },
+    {
+      title: "Lifeguard",
+      where: "LIFEGUARD Italia",
+      when: "4 years",
+      points: [ "Swimmer safety as part of a lifeguard team." ],
+      tags: ["cooperation","teamwork"]
+    }
+  ],
+
+  skills: [
+    { group: "Machine learning", items: ["Python", "scikit-learn", "Jupyter", "Model selection", "Multi-seed experiments"] },
+    { group: "Embedded and systems", items: ["C", "Arduino", "ESP32"] },
+    { group: "Web and tools", items: ["HTML, CSS, JavaScript", "AI tools for professionals", "PySide6 (Qt)", "Go (studying)"] },
+    { group: "Languages", items: ["Italian (native)", "English (C1)"] }
+  ],
+
+  /* My hobbies: shown under "About me". Change the text to match what you really do */
+  hobbies: [
+    { name: "Sport", icon: "sport",
+      text: "Sport is how I switch off. After a day of lectures or a long debugging session, moving is the quickest way I know to clear my head, and four years as a lifeguard made staying in shape part of the job. I enjoy playing as much as watching, especially with friends." },
+    { name: "Cinema", icon: "cinema",
+      text: "I like films that keep me thinking on the way home, and I'm usually the one who wants to talk about the ending. I watch a bit of everything, from new releases to older films someone insisted I had to see." },
+    { name: "Music", icon: "music",
+      text: "Music is on almost all the time: while I study, while I code, in the car. The playlist changes with what I'm doing, something calm while I write the thesis and something louder when the code finally works." }
+>>>>>>> Stashed changes
   ]
 };
 
